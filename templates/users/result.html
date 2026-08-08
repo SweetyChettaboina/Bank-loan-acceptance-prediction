@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% extends 'users/userbase.html' %}
+{% block content %}
+<html>
+<head>
+    <title>Predict Personal Loan Eligibility</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #222;
+            color: #fff;
+        }
+
+        h1 {
+            color: #ff6600;
+            text-align: center;
+        }
+
+        .result-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .result-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ff6600;
+        }
+
+        .result-message {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .result-eligibility {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6600; /* Orange for eligibility */
+        }
+
+        .result-ineligibility {
+            font-size: 20px;
+            font-weight: bold;
+            color: red; /* Red for ineligibility */
+        }
+    </style>
+</head>
+<body>
+    <h1>Predict Personal Loan Eligibility</h1>
+    <div class="result-container">
+        <div class="result-header">Loan Eligibility Result</div>
+        {% if predicted_personal_loan == 1 %}
+            <div class="result-message">
+                Congratulations! You are <span class="result-eligibility">eligible</span> for a personal loan.
+            </div>
+        {% else %}
+            <div class="result-message">
+                Sorry, you are <span class="result-ineligibility">not eligible</span> for a personal loan.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+{% endblock %}

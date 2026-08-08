@@ -1,0 +1,73 @@
+{% extends 'users/userbase.html' %}
+
+{% block content %}
+<style>
+    .mt-4 {
+        background-color: black;
+        color: rgb(255, 170, 0);
+        padding: 10px; /* Add some padding for spacing */
+    }
+
+    .card {
+        background-color: black;
+        color: rgb(255, 140, 0);
+        border: 1px solid rgb(244, 144, 4);
+    }
+
+    .thead-light {
+        background-color: rgb(221, 113, 5);
+        color: black;
+    }
+
+    /* Optional: Style links with yellow color */
+    a {
+        color: rgb(221, 113, 5);
+    }
+</style>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2 class="mt-4">Confusion Matrix and Classification Report</h2>
+
+            <!-- Confusion Matrix Section -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h3 class="card-title">Confusion Matrix</h3>
+                    <p class="card-text">Accuracy: {{ accuracy }}</p>
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th></th>
+                                <th>Actual 0</th>
+                                <th>Actual 1</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Predicted 0</th>
+                                <td>{{ confusion_matrix.0.0 }}</td>
+                                <td>{{ confusion_matrix.0.1 }}</td>
+                            </tr>
+                            <tr>
+                                <th>Predicted 1</th>
+                                <td>{{ confusion_matrix.1.0 }}</td>
+                                <td>{{ confusion_matrix.1.1 }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Classification Report Section -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h3 class="card-title">Classification Report</h3>
+                    <pre>{{ classification_report | safe }}</pre>
+                </div>
+            </div>
+
+            <!-- You can add additional styling or formatting as needed -->
+        </div>
+    </div>
+</div>
+{% endblock %}

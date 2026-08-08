@@ -1,0 +1,28 @@
+{% extends 'users/userbase.html' %}  <!-- Extend your base template as needed -->
+
+{% block content %}
+    <h1 style="color: rgb(14, 11, 4);">Correlation Graph</h1>
+
+    <!-- Render the Plotly graph -->
+    <div id="correlation-graph"></div>
+
+    <p style="color: rgb(17, 16, 16);">This is a live correlation graph representing the correlations between various attributes.</p>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Include Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <!-- JavaScript to render the Plotly graph -->
+    <script>
+        var correlationData = {{ correlation_figure|safe }};
+    </script>
+{% endblock %}
+
+<style>
+    /* Apply a dark background and white text color to the body */
+    body {
+        background-color: black;
+        color: white;
+    }
+</style>

@@ -1,0 +1,37 @@
+{% extends 'users/userbase.html' %}
+
+{% block content %}
+<div style="text-align: center; background-color: black; color: orange;">
+    <h2>View Dataset</h2>
+    <table border="1" style="margin: 0 auto;">
+        <thead>
+            <tr>
+                {% for column in dataset.columns %}
+                    <th>{{ column }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in dataset.values %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>
+    table {
+        border-collapse: collapse;
+        width: 70%; /* Adjust the width as needed */
+    }
+
+    th, td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid orange; /* Add lines after each column */
+    }
+</style>
+{% endblock %}

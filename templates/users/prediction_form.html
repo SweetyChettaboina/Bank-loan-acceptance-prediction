@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+{% extends 'users/userbase.html' %}
+{% block content %}
+<html>
+<head>
+    <title>Predict Personal Loan Eligibility</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #222;
+            color: #fff;
+        }
+
+        h1 {
+            color: #ff6600;
+            text-align: center;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ff6600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            background-color: #444;
+            color: #fff;
+        }
+
+        button[type="submit"] {
+            background-color: #ff6600;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #ff9900;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Predict Personal Loan Eligibility</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="Age">Age:</label>
+        <input type="text" id="Age" name="Age" required><br>
+        
+        <label for="Experience">Experience:</label>
+        <input type="text" id="Experience" name="Experience" required><br>
+        
+        <label for="Income">Income:</label>
+        <input type="text" id="Income" name="Income" required><br>
+        
+        <label for="Family">Family:</label>
+        <input type="text" id="Family" name="Family" required><br>
+        
+        <label for="CCAvg">CCAvg:</label>
+        <input type="text" id="CCAvg" name="CCAvg" required><br>
+        
+        <label for="Mortgage">Mortgage:</label>
+        <input type="text" id="Mortgage" name="Mortgage" required><br>
+        
+        <label for="Securities Account">Securities Account:</label>
+        <input type="text" id="Securities Account" name="Securities Account" required><br>
+        
+        <label for="CD Account">CD Account:</label>
+        <input type="text" id="CD Account" name="CD Account" required><br>
+        
+        <label for="Online">Online:</label>
+        <input type="text" id="Online" name="Online" required><br>
+        
+        <label for="CreditCard">CreditCard:</label>
+        <input type="text" id="CreditCard" name="CreditCard" required><br>
+        
+        <button type="submit">Predict Eligibility</button>
+    </form>
+</body>
+</html>
+{% endblock %}
